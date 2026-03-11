@@ -1,1 +1,200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Medic Training System</title>
 
+<style>
+
+body{
+font-family:Arial;
+background:#121212;
+color:white;
+text-align:center;
+}
+
+.container{
+background:#1f1f1f;
+padding:20px;
+width:500px;
+margin:auto;
+border-radius:10px;
+}
+
+button{
+padding:10px;
+margin:5px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-size:14px;
+}
+
+.med{background:#3498db;}
+.action{background:#2ecc71;}
+.danger{background:#e67e22;}
+.reset{background:#e74c3c;}
+
+.status{
+margin-top:10px;
+background:#2a2a2a;
+padding:10px;
+border-radius:6px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🚑 Medic Trainingssystem</h1>
+
+<div class="container">
+
+<div class="status">
+<p id="verletzung"></p>
+<p id="puls"></p>
+<p id="blut"></p>
+<p id="bewusstsein"></p>
+</div>
+
+<h3>Medikamente</h3>
+
+<button class="med" onclick="medikament('propofol')">💉 Propofol</button>
+<button class="med" onclick="medikament('fentanyl')">💉 Fentanyl</button>
+<button class="med" onclick="medikament('adrenalin')">💉 Adrenalin</button>
+
+<h3>Behandlung</h3>
+
+<button class="action" onclick="verband()">🩹 Verband</button>
+<button class="danger" onclick="reanimation()">❤️ Reanimation</button>
+<button class="danger" onclick="defi()">⚡ Defibrillator</button>
+
+<br><br>
+
+<button class="reset" onclick="neuerPatient()">🔄 Neuer Patient</button>
+
+</div>
+
+<script>
+
+let puls=80
+let blut=100
+let bewusstlos=false
+let verletzung=""
+
+let verletzungen=[
+"Schussverletzung",
+"Knochenbruch",
+"Starke Blutung",
+"Gehirnerschütterung",
+"Verbrennung"
+]
+
+function update(){
+
+document.getElementById("verletzung").innerText="Verletzung: "+verletzung
+document.getElementById("puls").innerText="Puls: "+puls
+document.getElementById("blut").innerText="Blut: "+blut+"%"
+document.getElementById("bewusstsein").innerText="Bewusstsein: "+(bewusstlos?"Bewusstlos":"Wach")
+
+if(puls<=0){
+document.getElementById("bewusstsein").innerText="Zustand: Herzstillstand"
+}
+
+}
+
+function neuerPatient(){
+
+verletzung=verletzungen[Math.floor(Math.random()*verletzungen.length)]
+
+puls=Math.floor(Math.random()*40)+60
+blut=Math.floor(Math.random()*50)+50
+bewusstlos=false
+
+if(Math.random()<0.25){
+puls=0
+bewusstlos=true
+}
+
+update()
+
+}
+
+function medikament(name){
+
+if(name=="propofol"){
+bewusstlos=true
+puls-=10
+}
+
+if(name=="fentanyl"){
+puls-=5
+}
+
+if(name=="adrenalin"){
+puls+=20
+if(puls>0) bewusstlos=false
+}
+
+update()
+
+}
+
+function verband(){
+
+blut+=20
+if(blut>100) blut=100
+
+update()
+
+}
+
+function reanimation(){
+
+if(puls<=0){
+
+if(Math.random()>0.5){
+puls=60
+bewusstlos=true
+}
+
+}
+
+update()
+
+}
+
+function defi(){
+
+if(puls<=0){
+
+if(Math.random()>0.3){
+puls=70
+bewusstlos=true
+}
+
+}
+
+update()
+
+}
+
+setInterval(function(){
+
+if(blut<40){
+puls-=1
+}
+
+if(puls<0) puls=0
+
+update()
+
+},2000)
+
+neuerPatient()
+
+</script>
+
+</body>
+</html>
